@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آلة الزمن الافتراضية</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f9;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        color: #333;
+    }
+    header {
+        background-color: #6a5acd;
+        color: white;
+        padding: 20px 0;
+        font-size: 28px;
+        font-weight: bold;
+    }
+    .container {
+        max-width: 900px;
+        margin: 20px auto;
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    img {
+        width: 100%;
+        border-radius: 10px;
+        margin: 15px 0;
+    }
+    h2 {
+        margin: 10px 0;
+    }
+    p {
+        font-size: 18px;
+        line-height: 1.5;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        background-color: #6a5acd;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: background-color 0.3s;
+    }
+    button:hover {
+        background-color: #483d8b;
+    }
+</style>
+</head>
+<body>
+
+<header>🕰️ آلة الزمن الافتراضية</header>
+
+<div class="container" id="eraContainer">
+    <h2 id="eraName">العصور القديمة</h2>
+    <img id="eraImage" src="https://images.pexels.com/photos/356004/pexels-photo-356004.jpeg" alt="العصور القديمة">
+    <p id="eraInfo">العصور القديمة تشمل حضارات مصر وبابل واليونان القديمة، حيث ظهرت أولى المدن الكبيرة والكتابة.</p>
+    <button onclick="nextEra()">الانتقال إلى العصر التالي ➡️</button>
+</div>
+
+<script>
+    const eras = [
+        {
+            name: "العصور القديمة",
+            image: "https://images.pexels.com/photos/356004/pexels-photo-356004.jpeg",
+            info: "العصور القديمة تشمل حضارات مصر وبابل واليونان القديمة، حيث ظهرت أولى المدن الكبيرة والكتابة."
+        },
+        {
+            name: "العصور الوسطى",
+            image: "https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg",
+            info: "العصور الوسطى شهدت القلاع، الممالك، والحضارة الإسلامية الكلاسيكية في الشرق."
+        },
+        {
+            name: "عصر النهضة",
+            image: "https://images.pexels.com/photos/290149/pexels-photo-290149.jpeg",
+            info: "عصر النهضة شهد ثورة في الفنون والعلوم في أوروبا وظهور مفكرين كبار مثل ليوناردو دافنشي."
+        },
+        {
+            name: "العصر الصناعي",
+            image: "https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg",
+            info: "العصر الصناعي شهد تطور المصانع، النقل، والاختراعات الكبيرة مثل القطار والبخار."
+        },
+        {
+            name: "القرن العشرون",
+            image: "https://images.pexels.com/photos/1738986/pexels-photo-1738986.jpeg",
+            info: "القرن العشرون شهد حربين عالميتين، تطور التكنولوجيا، وظهور الطائرات والسيارات الحديثة."
+        },
+        {
+            name: "العصر الرقمي",
+            image: "https://images.pexels.com/photos/267614/pexels-photo-267614.jpeg",
+            info: "العصر الرقمي تميز بالكمبيوتر، الإنترنت، والهواتف الذكية التي غيرت أسلوب حياتنا."
+        }
+    ];
+
+    let current = 0;
+
+    function nextEra() {
+        current = (current + 1) % eras.length;
+        document.getElementById("eraName").innerText = eras[current].name;
+        document.getElementById("eraImage").src = eras[current].image;
+        document.getElementById("eraInfo").innerText = eras[current].info;
+    }
+</script>
+
+</body>
+</html>
